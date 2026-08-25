@@ -1,0 +1,23 @@
+<a [routerLink]="['/products']">უკან დაბრუნება</a>
+
+@if (loading()) {
+  <p>პროდუქტი იტვირთება...</p>
+}
+
+@if (!loading() && !product()) {
+  <p>პროდუქტი ვერ მოიძებნა</p>
+}
+
+@if (product(); as item) {
+  <div class="details">
+    <img [src]="item.imageUrl" [alt]="item.name">
+
+    <div>
+      <h1>{{ item.name }}</h1>
+      <p>ბრენდი: {{ item.brand }}</p>
+      <p>მოდელი: {{ item.model }}</p>
+      <p>რეიტინგი: {{ item.rating }}</p>
+      <h2>USD {{ item.price }}</h2>
+    </div>
+  </div>
+}

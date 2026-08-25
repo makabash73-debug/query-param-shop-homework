@@ -1,0 +1,29 @@
+<h1>STEP SHOP</h1>
+
+@if (loading()) {
+  <p>პროდუქტები იტვირთება...</p>
+}
+
+@if (!loading() && products().length === 0) {
+  <p>პროდუქტები ვერ მოიძებნა</p>
+}
+
+@if (!loading() && products().length > 0) {
+  <div class="products">
+    @for (product of products(); track product.id) {
+      <div class="card">
+        <img [src]="product.imageUrl" [alt]="product.name">
+
+        <h2>{{ product.name }}</h2>
+        <p>ბრენდი: {{ product.brand }}</p>
+        <p>მოდელი: {{ product.model }}</p>
+        <p>რეიტინგი: {{ product.rating }}</p>
+        <h3>USD {{ product.price }}</h3>
+
+        <a [routerLink]="['/product-details']" [queryParams]="{ id: product.id }">
+          დეტალურად ნახვა
+        </a>
+      </div>
+    }
+  </div>
+}
